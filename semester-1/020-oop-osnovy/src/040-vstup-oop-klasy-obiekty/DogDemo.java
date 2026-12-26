@@ -4,18 +4,16 @@
 
 public class DogDemo {
     public static void main(String[] args) {
-        Dog firstDog = new Dog(); // створення об'єкта - "new" виділяє пам'ять під новий екземпляр
-        firstDog.name = "Рекс";
-        firstDog.breed = "Вівчарка";
-        firstDog.age = 3;
+        Dog dogRex = new Dog("Рекс", "Вівчарка", 3);
+        Dog dogBarsik = new Dog("Барсик", "Такса", 1);
 
-        Dog secondDog = new Dog();
-        secondDog.name = "Барсик"; // так, ім'я не відповідає породі - це навмисний жарт :)
-        secondDog.breed = "Такса";
-        secondDog.age = 1;
+        dogRex.bark();
+        dogBarsik.bark();
 
-        // Два об'єкти одного класу - незалежні один від одного
-        System.out.println(firstDog.name + " (" + firstDog.breed + "), " + firstDog.age + " роки");
-        System.out.println(secondDog.name + " (" + secondDog.breed + "), " + secondDog.age + " рік");
+        dogBarsik.makeOlder();
+
+        dogRex.getInfo();
+        dogBarsik.getInfo();
+        System.out.println("Number of dogs: " + Dog.dogCounter);
     }
 }
